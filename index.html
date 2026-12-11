@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Compra Clara · Seminuevos con información verificada</title>
+<meta name="description" content="Marketplace de productos seminuevos donde cada publicación trae ficha con semáforo, checklist y fotos de evidencia.">
+<link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-cam" viewBox="0 0 64 64"><rect x="6" y="18" width="52" height="34" rx="6" fill="none" stroke="currentColor" stroke-width="3.5"/><path d="M22 18l4-7h12l4 7" fill="none" stroke="currentColor" stroke-width="3.5"/><circle cx="32" cy="35" r="10" fill="none" stroke="currentColor" stroke-width="3.5"/></symbol>
+    <symbol id="i-fridge" viewBox="0 0 64 64"><rect x="16" y="6" width="32" height="52" rx="5" fill="none" stroke="currentColor" stroke-width="3.5"/><path d="M16 26h32M22 14v6M22 32v10" stroke="currentColor" stroke-width="3.5"/></symbol>
+    <symbol id="i-shoe" viewBox="0 0 64 64"><path d="M6 40c0-6 2-18 8-20l6 6c4 3 10 2 12-2l2-4c6 4 14 10 22 12 3 1 4 4 4 8v4H6z" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linejoin="round"/><path d="M6 46h52" stroke="currentColor" stroke-width="3.5"/></symbol>
+    <symbol id="i-laptop" viewBox="0 0 64 64"><rect x="12" y="12" width="40" height="28" rx="3" fill="none" stroke="currentColor" stroke-width="3.5"/><path d="M4 48h56l-4 6H8z" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linejoin="round"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 64 64"><rect x="18" y="4" width="28" height="56" rx="6" fill="none" stroke="currentColor" stroke-width="3.5"/><path d="M28 52h8" stroke="currentColor" stroke-width="3.5"/></symbol>
+    <symbol id="i-bike" viewBox="0 0 64 64"><circle cx="15" cy="42" r="11" fill="none" stroke="currentColor" stroke-width="3.5"/><circle cx="49" cy="42" r="11" fill="none" stroke="currentColor" stroke-width="3.5"/><path d="M15 42l10-18h16l8 18M25 24l8 18h-18M38 16h7" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linejoin="round"/></symbol>
+    <symbol id="i-box" viewBox="0 0 64 64"><path d="M8 20l24-12 24 12v26L32 58 8 46z M8 20l24 12 24-12 M32 32v26" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linejoin="round"/></symbol>
+    <symbol id="i-cart" viewBox="0 0 24 24"><path d="M3 4h2l2.4 11h11L21 8H7" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="9" cy="19" r="1.6" fill="currentColor"/><circle cx="17" cy="19" r="1.6" fill="currentColor"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+    <symbol id="i-list" viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M3.5 6l1.2 1.2L7 5M3.5 12l1.2 1.2L7 11M3.5 18l1.2 1.2L7 17" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+    <symbol id="i-photo" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="14" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="13" r="3.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 6l1.5-2.5h5L16 6" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7-4.4-9-9a5 5 0 019-3 5 5 0 019 3c-2 4.6-9 9-9 9z" fill="currentColor"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 16l4.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  </defs>
+</svg>
+
+<nav class="top">
+  <div class="wrap">
+    <button class="iconbtn burger" data-act="burger" aria-label="Abrir menú"><svg width="22" height="22"><use href="#i-menu"/></svg></button>
+    <a class="logo" href="#/"><span class="mark"><svg width="20" height="20"><use href="#i-eye"/></svg></span>Compra Clara</a>
+    <div class="links" id="links">
+      <a href="#/" data-nav="inicio">Inicio</a>
+      <a href="#/productos" data-nav="productos">Productos</a>
+      <a href="#/comunidad" data-nav="comunidad">Comunidad</a>
+      <a href="#/nosotros" data-nav="nosotros">Nosotros</a>
+      <a href="#/publicar" data-nav="publicar">Publicar</a>
+    </div>
+    <div class="navr" id="navr"></div>
+  </div>
+</nav>
+
+<main id="app" tabindex="-1"></main>
+
+<footer>
+  <div class="wrap">
+    <div><b style="color:#fff">Compra Clara</b><br>Marketplace de seminuevos con información verificada.</div>
+    <div class="flinks"><a href="#/">Inicio</a><a href="#/productos">Productos</a><a href="#/comunidad">Comunidad</a><a href="#/nosotros">Nosotros</a><a href="#/publicar">Publicar</a></div>
+    <div>Proyecto académico · IDAT 2026 · <button data-act="reset" style="text-decoration:underline">Restablecer datos de prueba</button></div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="modal" id="modal" role="dialog" aria-modal="true"><div class="box"><button class="x" data-act="close" aria-label="Cerrar">×</button><div id="mbody"></div></div></div>
+
+<script src="assets/js/data.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>
