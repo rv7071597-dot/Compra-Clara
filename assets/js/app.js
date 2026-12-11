@@ -1,7 +1,7 @@
 /* Compra Clara · aplicación web (SPA en JavaScript puro, datos guardados en el navegador) */
 (() => {
   'use strict';
-  const KEY = 'compraclara_state_v3';
+  const KEY = 'compraclara_state_v4';
   const clone = o => JSON.parse(JSON.stringify(o));
   const $ = s => document.querySelector(s);
   const $$ = s => [...document.querySelectorAll(s)];
@@ -14,10 +14,9 @@
   const icon = (ic, s = 60) => `<svg width="${s}" height="${s}"><use href="#${ICONS[ic] || 'i-box'}"/></svg>`;
   const ST = { v: ['Todo confirmado', 'v'], a: ['Con observaciones', 'a'], r: ['Defecto declarado', 'r'] };
 
-  // ---------- estado ----------
   let S;
   function load() {
-    try { const raw = localStorage.getItem(KEY); if (raw) { const st = JSON.parse(raw); if (st.version === CC_SEED.version) return st; } } catch (e) { /* sin almacenamiento */ }
+    try { const raw = localStorage.getItem(KEY); if (raw) { const st = JSON.parse(raw); if (st.version === CC_SEED.version) return st; } } catch (e) {}
     return Object.assign(clone(CC_SEED), { orders: [], messages: [], cart: [{ pid: 'p1', qty: 1 }], favs: [], session: null, checks: {}, filters: null });
   }
   function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { toast('No se pudo guardar en este navegador (memoria llena)'); } }
@@ -29,13 +28,20 @@
   const active = () => S.products.filter(p => p.estado === 'activo');
   const cartCount = () => S.cart.reduce((a, c) => a + c.qty, 0);
 
-  // ---------- UI helpers ----------
   function toast(t) { const e = $('#toast'); e.textContent = t; e.classList.add('on'); clearTimeout(e._t); e._t = setTimeout(() => e.classList.remove('on'), 2200); }
   function modal(html) { $('#mbody').innerHTML = html; $('#modal').classList.add('on'); const f = $('#mbody input, #mbody textarea, #mbody select'); if (f) setTimeout(() => f.focus(), 50); }
   function closeModal() { $('#modal').classList.remove('on'); }
   function go(h) { if (location.hash === h) render(); else location.hash = h; }
   function needLogin(next) { if (me()) return false; toast('Inicia sesión para continuar'); go('#/login?next=' + encodeURIComponent(next)); return true; }
-  function imgOrIcon(p, s = 60) { return p.fotos && p.fotos[0] ? `<img src="${p.fotos[0]}" alt="${esc(p.n)}">` : icon(p.ic, s); }
+  function getProdImg(p, i = 0) {
+    if (p.fotos && p.fotos[i]) return p.fotos[i];
+    if (i === 0 && p.img) return p.img;
+    return null;
+  }
+  function imgOrIcon(p, s = 60, i = 0) {
+    const src = getProdImg(p, i);
+    return src ? `<img src="${src}" alt="${esc(p.n)}">` : icon(p.ic, s);
+  }
   function semDots(p) { return p.f.map(x => `<span class="dot ${x[0]}"></span>`).join(''); }
   function card(p) {
     const s = ST[statusOf(p)], fav = S.favs.includes(p.id);
@@ -48,7 +54,6 @@
   }
   function q(name) { return new URLSearchParams(location.hash.split('?')[1] || '').get(name); }
 
-  // ---------- NAV ----------
   function renderNav(route) {
     $$('#links a').forEach(a => a.classList.toggle('on', a.dataset.nav === route));
     $('#links').classList.remove('open');
@@ -64,7 +69,6 @@
         : `<a class="btn p" href="#/login">Ingresar</a>`}`;
   }
 
-  // ---------- VISTAS ----------
   const V = {};
   V.inicio = () => {
     const dest = active().filter(p => statusOf(p) !== 'r').slice(0, 4);
@@ -124,11 +128,14 @@
     const p = prod(id);
     if (!p || (p.estado !== 'activo' && !(me() && (me().id === p.seller || me().rol === 'admin')))) return `<section class="pg"><div class="wrap"><div class="card empty" style="margin-top:40px"><h3>Este producto no está disponible</h3><a class="btn p" style="margin-top:12px" href="#/productos">Ver productos</a></div></div></section>`;
     const s = ST[statusOf(p)], checks = S.checks[p.id] || [], done = checks.filter(Boolean).length;
-    const ths = p.th.map((t, i) => `<button class="thumb ${i ? '' : 'on'}" data-act="thumb" data-i="${i}">${p.fotos && p.fotos[i] ? `<img src="${p.fotos[i]}" alt="${esc(t)}">` : esc(t)}</button>`).join('');
+    const ths = p.th.map((t, i) => {
+      const src = getProdImg(p, i);
+      return `<button class="thumb ${i ? '' : 'on'}" data-act="thumb" data-i="${i}">${src ? `<img src="${src}" alt="${esc(t)}">` : esc(t)}</button>`;
+    }).join('');
     const sim = active().filter(x => x.c === p.c && x.id !== p.id).slice(0, 3);
     return `<section class="pg"><div class="wrap"><div class="pagehead" style="padding-bottom:16px"><div class="crumb"><a href="#/productos">Productos</a> / <a href="#/productos?cat=${encodeURIComponent(p.c)}">${esc(p.c)}</a> / ${esc(p.n)}</div>
       ${p.estado !== 'activo' ? `<span class="tag a">Vista previa · publicación ${esc(p.estado)}</span>` : ''}</div>
-      <div class="det"><div><div class="gal"><div class="main" id="gmain">${imgOrIcon(p, 150)}<span class="tag c" id="glbl">Foto: ${esc(p.th[0])}</span></div><div class="thumbs">${ths}</div></div>
+      <div class="det"><div><div class="gal"><div class="main" id="gmain">${imgOrIcon(p, 150, 0)}<span class="tag c" id="glbl">Foto: ${esc(p.th[0])}</span></div><div class="thumbs">${ths}</div></div>
         <div class="card" style="margin-top:22px"><h3>Checklist antes de pagar</h3><p class="muted small">Marca cada prueba cuando la hagas en el encuentro o por videollamada. Se guarda en tu navegador.</p>
           <div class="bar"><i id="bar" style="width:${p.k.length ? done / p.k.length * 100 : 0}%"></i></div>
           <div class="chk">${p.k.map((k, i) => `<label class="${checks[i] ? 'done' : ''}"><input type="checkbox" data-act="chk" data-i="${i}" ${checks[i] ? 'checked' : ''}> ${esc(k)}</label>`).join('')}</div>
@@ -288,7 +295,6 @@
     return `<section class="admin"><div class="side"><div style="font-weight:800;font-size:18px;margin-bottom:22px">Panel administrador</div>${side.map(s => `<a href="#/admin/${s[0]}" class="${s[0] === tab ? 'on' : ''}">${s[1]}${s[2] ? `<b>${s[2]}</b>` : ''}</a>`).join('')}<a href="#/">← Volver a la tienda</a></div><div class="amain">${body}</div></section>`;
   };
 
-  // ---------- ROUTER ----------
   function render() {
     const h = location.hash.replace(/^#\/?/, '').split('?')[0];
     const [r, a] = h.split('/');
@@ -305,7 +311,6 @@
   }
   window.addEventListener('hashchange', render);
 
-  // ---------- ACCIONES ----------
   function validate(fm, rules) {
     let ok = true;
     for (const [name, test] of Object.entries(rules)) {
@@ -357,7 +362,7 @@
       case 'open': if (e.target.closest('[data-act=fav]')) return; go('#/producto/' + id); break;
       case 'fav': e.stopPropagation(); { const i = S.favs.indexOf(id); if (i >= 0) { S.favs.splice(i, 1); toast('Quitado de favoritos'); } else { S.favs.push(id); toast('Guardado en favoritos'); } save(); render(); } break;
       case 'clearf': S.filters = null; go('#/productos'); render(); break;
-      case 'thumb': { const p = prod(location.hash.split('/')[2]); const i = +t.dataset.i; $$('.thumb').forEach(x => x.classList.toggle('on', x === t)); $('#gmain').innerHTML = (p.fotos && p.fotos[i] ? `<img src="${p.fotos[i]}" alt="">` : icon(p.ic, 150)) + `<span class="tag c">Foto: ${esc(p.th[i])}</span>`; } break;
+      case 'thumb': { const p = prod(location.hash.split('/')[2]); const i = +t.dataset.i; $$('.thumb').forEach(x => x.classList.toggle('on', x === t)); $('#gmain').innerHTML = imgOrIcon(p, 150, i) + `<span class="tag c">Foto: ${esc(p.th[i])}</span>`; } break;
       case 'chk': { const pid = location.hash.split('/')[2], p = prod(pid); const arr = S.checks[pid] || []; arr[+t.dataset.i] = t.checked; S.checks[pid] = arr; save(); t.closest('label').classList.toggle('done', t.checked); const d = arr.filter(Boolean).length; $('#bar').style.width = d / p.k.length * 100 + '%'; $('#chkTxt').textContent = `${d} de ${p.k.length} pruebas hechas` + (d < p.k.length ? ' · completa todas antes de pagar' : ' · ¡listo para decidir!'); if (d === p.k.length) toast('¡Checklist completo!'); } break;
       case 'dq': { const el = $('#dqty'); el.textContent = Math.max(1, Math.min(5, +el.textContent + +t.dataset.d)); } break;
       case 'add': { const qn = +($('#dqty') || { textContent: 1 }).textContent; const c = S.cart.find(x => x.pid === id); if (c) c.qty = Math.min(5, c.qty + qn); else S.cart.push({ pid: id, qty: qn }); save(); renderNav('producto'); toast('Agregado al carrito'); modal(`<div class="center"><div class="okc"><svg width="34" height="34"><use href="#i-check"/></svg></div><h2>Agregado al carrito</h2><p class="muted" style="margin:6px 0 18px">${esc(prod(id).n)} ×${qn}</p><div class="row" style="justify-content:center"><button class="btn o" data-act="close">Seguir viendo</button><a class="btn p" href="#/carrito" data-act="close">Ir al carrito</a></div></div>`); } break;

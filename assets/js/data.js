@@ -1,51 +1,144 @@
-// Datos iniciales de demostración de Compra Clara.
 window.CC_SEED = {
-  version: 3,
+  version: 4,
   users: [
     { id: 'u1', nombre: 'Camila Rojas', email: 'camila@compraclara.pe', pass: 'camila123', rol: 'cliente' },
     { id: 'u2', nombre: 'Luis Mendoza', email: 'luis@compraclara.pe', pass: 'luis123', rol: 'cliente' },
     { id: 'u3', nombre: 'Andrea Torres', email: 'andrea@compraclara.pe', pass: 'andrea123', rol: 'cliente' },
     { id: 'admin', nombre: 'Administrador', email: 'admin@compraclara.pe', pass: 'admin123', rol: 'admin' }
   ],
-  products: [
-    { id: 'p1', n: 'Cámara Canon EOS Rebel T7', c: 'Tecnología', ic: 'cam', p: 950, o: 1700, seller: 'u2', estado: 'activo', fecha: '2026-11-20',
-      f: [['v', 'Tiempo de uso', '2 años, uso personal'], ['v', 'Reparaciones', 'Ninguna declarada'], ['a', 'Defectos', 'Rayón leve en la esquina inferior'], ['v', 'Accesorios', 'Batería, cargador y correa'], ['v', 'Fotos de evidencia', '4 de 4 fotos guiadas']],
+products: [
+    {
+      id: 'p1',
+      n: 'Cámara Canon EOS Rebel T7',
+      c: 'Tecnología',
+      ic: 'cam',
+      img: 'assets/img/canon-t7.jfif',
+      fotos: [
+        'assets/img/canon-t7.jfif',
+        'assets/img/canon-t7-lente.jfif',
+        'assets/img/canon-t7-pantalla.jfif',
+        'assets/img/canon-t7-rayon.jfif'
+      ],
+      p: 950,
+      o: 1700,
+      seller: 'u2',
+      estado: 'activo',
+      fecha: '2026-11-20',
+      f: [ ['v', 'Tiempo de uso', '2 años, uso personal'], ['v', 'Reparaciones', 'Ninguna declarada'], ['a', 'Defectos', 'Rayón leve en la esquina inferior'], ['v', 'Accesorios', 'Batería, cargador y correa'], ['v', 'Fotos de evidencia', '4 de 4 fotos guiadas'] ],
       k: ['Enfoque automático cerca y lejos', 'Disparo continuo (ráfaga)', 'Pantalla y todos los botones', 'Puertos y tapa de batería', 'Batería carga y dura', 'Foto del rayón coincide con la ficha'],
       q: ['¿El rayón afecta el visor o solo la carcasa?', '¿Cuántos disparos tiene el obturador?', '¿Puedo probarla con mi propia tarjeta de memoria?'],
-      th: ['Vista frontal', 'Lente', 'Pantalla', 'Rayón'] },
-    { id: 'p2', n: 'Zapatillas Nike Air Max 90', c: 'Calzado', ic: 'shoe', p: 220, o: 599, seller: 'u3', estado: 'activo', fecha: '2026-11-22',
-      f: [['v', 'Tiempo de uso', '8 meses'], ['v', 'Reparaciones', 'Ninguna'], ['a', 'Defectos', 'Desgaste leve en la suela'], ['v', 'Boleta / caja', 'Caja y boleta originales'], ['v', 'Fotos de evidencia', '5 de 5 fotos guiadas']],
+      th: ['Vista frontal', 'Lente', 'Pantalla', 'Rayón']
+    },
+    {
+      id: 'p2',
+      n: 'Zapatillas Nike Air Max 90',
+      c: 'Calzado',
+      ic: 'shoe',
+      img: 'assets/img/nike-airmax90.jfif',
+      fotos: [
+        'assets/img/nike-airmax90.jfif',
+        'assets/img/nike-airmax90-suela.jfif',
+        'assets/img/nike-airmax90-etiqueta.jfif',
+        'assets/img/nike-airmax90-caja.jfif'
+      ],
+      p: 220,
+      o: 599,
+      seller: 'u3',
+      estado: 'activo',
+      fecha: '2026-11-22',
+      f: [ ['v', 'Tiempo de uso', '8 meses'], ['v', 'Reparaciones', 'Ninguna'], ['a', 'Defectos', 'Desgaste leve en la suela'], ['v', 'Boleta / caja', 'Caja y boleta originales'], ['v', 'Fotos de evidencia', '5 de 5 fotos guiadas'] ],
       k: ['Etiqueta interna con código legible', 'Costuras parejas sin pegamento visible', 'Suela con desgaste igual a la foto', 'Talla real coincide con la publicada', 'Plantilla original'],
       q: ['¿Me envías una foto de la etiqueta con luz natural?', '¿Las usaste para correr o solo para salir?'],
-      th: ['Lateral', 'Suela', 'Etiqueta', 'Caja'] },
-    { id: 'p3', n: 'Refrigeradora LG 260 L', c: 'Electrodomésticos', ic: 'fridge', p: 780, o: 1650, seller: 'u2', estado: 'activo', fecha: '2026-11-18',
-      f: [['v', 'Tiempo de uso', '3 años'], ['v', 'Reparaciones', 'Cambio de empaque (2025)'], ['v', 'Defectos', 'Ninguno'], ['v', 'Consumo', 'Clase A, con manual'], ['v', 'Fotos de evidencia', '5 de 5 fotos guiadas']],
+      th: ['Lateral', 'Suela', 'Etiqueta', 'Caja']
+    },
+    {
+      id: 'p3',
+      n: 'Refrigeradora LG 260 L',
+      c: 'Electrodomésticos',
+      ic: 'fridge',
+      img: 'assets/img/refrigeradora-lg.jfif',
+      fotos: [
+        'assets/img/refrigeradora-lg.jfif',
+        'assets/img/refrigeradora-lg-interior.jfif',
+        'assets/img/refrigeradora-lg-congelador.jfif',
+        'assets/img/refrigeradora-lg-placa.jfif'
+      ],
+      p: 780,
+      o: 1650,
+      seller: 'u2',
+      estado: 'activo',
+      fecha: '2026-11-18',
+      f: [ ['v', 'Tiempo de uso', '3 años'], ['v', 'Reparaciones', 'Cambio de empaque (2025)'], ['v', 'Defectos', 'Ninguno'], ['v', 'Consumo', 'Clase A, con manual'], ['v', 'Fotos de evidencia', '5 de 5 fotos guiadas'] ],
       k: ['Enfría en 30 minutos', 'Congelador forma hielo', 'Empaques sellan bien', 'Sin ruidos extraños', 'Luz interna funciona'],
       q: ['¿Puedo verla funcionando antes de recogerla?', '¿Por qué cambiaron el empaque?'],
-      th: ['Frente', 'Interior', 'Congelador', 'Placa'] },
-    { id: 'p4', n: 'Laptop Lenovo IdeaPad 5', c: 'Tecnología', ic: 'laptop', p: 1250, o: 2800, seller: 'u3', estado: 'activo', fecha: '2026-11-25',
-      f: [['v', 'Tiempo de uso', '1 año y medio'], ['a', 'Reparaciones', 'Cambio de batería, sin boleta'], ['v', 'Defectos', 'Ninguno visible'], ['v', 'Accesorios', 'Cargador original'], ['a', 'Fotos de evidencia', '4 de 5 fotos guiadas']],
+      th: ['Frente', 'Interior', 'Congelador', 'Placa']
+    },
+    {
+      id: 'p4',
+      n: 'Laptop Lenovo IdeaPad 5',
+      c: 'Tecnología',
+      ic: 'laptop',
+      img: 'assets/img/lenovo-ideapad5.jfif',
+      fotos: [
+        'assets/img/lenovo-ideapad5.jfif',
+        'assets/img/lenovo-ideapad5-teclado.jfif',
+        'assets/img/lenovo-ideapad5-puertos.jfif',
+        'assets/img/lenovo-ideapad5-bateria.jfif'
+      ],
+      p: 1250,
+      o: 2800,
+      seller: 'u3',
+      estado: 'activo',
+      fecha: '2026-11-25',
+      f: [ ['v', 'Tiempo de uso', '1 año y medio'], ['a', 'Reparaciones', 'Cambio de batería, sin boleta'], ['v', 'Defectos', 'Ninguno visible'], ['v', 'Accesorios', 'Cargador original'], ['a', 'Fotos de evidencia', '4 de 5 fotos guiadas'] ],
       k: ['Batería: porcentaje de salud', 'Teclado y touchpad', 'Pantalla sin píxeles muertos', 'Puertos USB y HDMI', 'Cámara y audio'],
       q: ['¿Tienes comprobante del cambio de batería?', '¿Qué porcentaje de salud marca la batería?'],
-      th: ['Abierta', 'Teclado', 'Puertos', 'Batería'] },
-    { id: 'p5', n: 'iPhone 12 · 128 GB', c: 'Tecnología', ic: 'phone', p: 1390, o: 2600, seller: 'u2', estado: 'activo', fecha: '2026-11-27',
-      f: [['v', 'Tiempo de uso', '2 años'], ['v', 'Reparaciones', 'Ninguna'], ['v', 'Defectos', 'Ninguno'], ['v', 'Batería', 'Salud 86 %'], ['v', 'Fotos de evidencia', '5 de 5 fotos guiadas']],
+      th: ['Abierta', 'Teclado', 'Puertos', 'Batería']
+    },
+    {
+      id: 'p5',
+      n: 'iPhone 12 · 128 GB',
+      c: 'Tecnología',
+      ic: 'phone',
+      img: 'assets/img/iphone12.jfif',
+      fotos: [
+        'assets/img/iphone12.jfif',
+        'assets/img/iphone12-espalda.jfif',
+        'assets/img/iphone12-bateria.jfif',
+        'assets/img/iphone12-imei.jfif'
+      ],
+      p: 1390,
+      o: 2600,
+      seller: 'u2',
+      estado: 'activo',
+      fecha: '2026-11-27',
+      f: [ ['v', 'Tiempo de uso', '2 años'], ['v', 'Reparaciones', 'Ninguna'], ['v', 'Defectos', 'Ninguno'], ['v', 'Batería', 'Salud 86 %'], ['v', 'Fotos de evidencia', '5 de 5 fotos guiadas'] ],
       k: ['IMEI coincide con la caja', 'Face ID funciona', 'Cámaras y flash', 'Pantalla táctil completa', 'Carga y altavoces'],
       q: ['¿Está libre para cualquier operador?', '¿Tiene la caja con el IMEI?'],
-      th: ['Frente', 'Espalda', 'Batería', 'IMEI'] },
-    { id: 'p6', n: 'Bicicleta Oxford aro 29', c: 'Deporte', ic: 'bike', p: 690, o: 1400, seller: 'u3', estado: 'activo', fecha: '2026-11-15',
-      f: [['v', 'Tiempo de uso', '1 año'], ['a', 'Reparaciones', 'Cambio de cadena'], ['r', 'Defectos', 'Freno trasero necesita ajuste'], ['v', 'Accesorios', 'Luces delanteras'], ['v', 'Fotos de evidencia', '5 de 5 fotos guiadas']],
+      th: ['Frente', 'Espalda', 'Batería', 'IMEI']
+    },
+    {
+      id: 'p6',
+      n: 'Bicicleta Oxford aro 29',
+      c: 'Deporte',
+      ic: 'bike',
+      img: 'assets/img/bicicleta-oxford.jfif',
+      fotos: [
+        'assets/img/bicicleta-oxford.jfif',
+        'assets/img/bicicleta-oxford-cuadro.jfif',
+        'assets/img/bicicleta-oxford-frenos.jfif',
+        'assets/img/bicicleta-oxford-cambios.jfif'
+      ],
+      p: 690,
+      o: 1400,
+      seller: 'u3',
+      estado: 'activo',
+      fecha: '2026-11-15',
+      f: [ ['v', 'Tiempo de uso', '1 año'], ['a', 'Reparaciones', 'Cambio de cadena'], ['r', 'Defectos', 'Freno trasero necesita ajuste'], ['v', 'Accesorios', 'Luces delanteras'], ['v', 'Fotos de evidencia', '5 de 5 fotos guiadas'] ],
       k: ['Frenos delantero y trasero', 'Cambios pasan sin saltar', 'Cuadro sin fisuras', 'Llantas y rayos', 'Cadena lubricada'],
       q: ['¿Cuánto costaría ajustar el freno?', '¿El cuadro tuvo algún golpe?'],
-      th: ['Lateral', 'Cuadro', 'Frenos', 'Cambios'] },
-    { id: 'p7', n: 'Audífonos Sony WH-1000XM4', c: 'Tecnología', ic: 'phone', p: 480, o: 1100, seller: 'u2', estado: 'pendiente', fecha: '2026-12-01',
-      f: [['v', 'Tiempo de uso', '1 año'], ['v', 'Reparaciones', 'Ninguna'], ['a', 'Defectos', 'Almohadillas con desgaste'], ['v', 'Accesorios', 'Estuche y cable'], ['v', 'Fotos de evidencia', '4 de 4 fotos guiadas']],
-      k: ['Cancelación de ruido', 'Bluetooth empareja rápido', 'Batería dura', 'Almohadillas sin roturas'],
-      q: ['¿Las almohadillas se pueden cambiar?'], th: ['Frente', 'Almohadillas', 'Estuche', 'Cable'] },
-    { id: 'p8', n: 'Microondas Samsung 23 L', c: 'Electrodomésticos', ic: 'fridge', p: 190, o: 420, seller: 'u3', estado: 'pendiente', fecha: '2026-12-02',
-      f: [['v', 'Tiempo de uso', '2 años'], ['v', 'Reparaciones', 'Ninguna'], ['v', 'Defectos', 'Ninguno'], ['v', 'Consumo', '800 W'], ['a', 'Fotos de evidencia', '3 de 4 fotos guiadas']],
-      k: ['Calienta en 1 minuto', 'Plato gira', 'Puerta cierra bien', 'Panel y botones'],
-      q: ['¿Me envías foto del interior?'], th: ['Frente', 'Interior', 'Panel', 'Placa'] }
+      th: ['Lateral', 'Cuadro', 'Frenos', 'Cambios']
+    }
   ],
   checklists: {
     'Tecnología': ['Enciende y carga correctamente', 'Pantalla sin manchas ni píxeles muertos', 'Botones y puertos funcionan', 'Número de serie coincide con la caja'],

@@ -23,7 +23,7 @@ También se puede crear una cuenta nueva con «Regístrate».
 
 - **Inicio:** categorías y destacados.
 - **Productos:** filtros por categoría, semáforo y precio; búsqueda; orden; favoritos.
-- **Detalle:** galería, Ficha Clara, checklist que se guarda, preguntas al vendedor, reportar.
+- **Detalle:** galería con fotos reales del producto (detalles, defectos y etiquetas), Ficha Clara, checklist que se guarda, preguntas al vendedor, reportar.
 - **Carrito:** cantidades, quitar, vaciar, «¿Listo para pagar?» y pago simulado con validación.
 - **Mi cuenta:** mis compras (confirmar recepción, dejar reseña), publicaciones, favoritos y mensajes.
 - **Publicar:** validación de campos, fotos reales desde el equipo y vista previa del semáforo en vivo.
@@ -40,6 +40,7 @@ index.html              página principal
 assets/css/styles.css   estilos
 assets/js/data.js       datos iniciales (productos, usuarios, comunidad)
 assets/js/app.js        lógica de la aplicación (SPA con rutas por hash)
+assets/img/             fotos reales de los productos de ejemplo
 ```
 
 ## Tecnologías
