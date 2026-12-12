@@ -26,10 +26,11 @@ También se puede crear una cuenta nueva con «Regístrate».
 - **Detalle:** galería con fotos reales del producto (detalles, defectos y etiquetas), Ficha Clara, checklist que se guarda, preguntas al vendedor, reportar.
 - **Carrito:** cantidades, quitar, vaciar, «¿Listo para pagar?» y pago simulado con validación.
 - **Mi cuenta:** mis compras (confirmar recepción, dejar reseña), publicaciones, favoritos y mensajes.
-- **Publicar:** validación de campos, fotos reales desde el equipo y vista previa del semáforo en vivo.
+- **Publicar:** validación de campos, precios explicados (precio de venta y precio nuevo en tienda), fotos reales desde el equipo y vista previa del semáforo en vivo.
+- **Mis publicaciones:** estado de cada publicación y botón «Escribir al administrador» para consultar la revisión.
 - **Comunidad:** publicar, responder, marcar útil, filtrar y guías rápidas.
 - **Nosotros:** formulario de contacto con validación.
-- **Panel administrador:** aprobar, observar con comentario, ocultar, resolver reportes y ver usuarios.
+- **Panel administrador:** aprobar, observar con comentario, ocultar, resolver reportes, ver usuarios y responder mensajes de vendedores.
 
 Los datos se guardan en el navegador (`localStorage`). Para empezar de cero: pie de página > **Restablecer datos de prueba**.
 
